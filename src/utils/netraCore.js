@@ -88,13 +88,7 @@ function parsePhone(raw) {
   };
 }
 
-function readKeyFile(path) {
-  try {
-    return require("fs").readFileSync(path, "utf8").trim();
-  } catch (_) {
-    return "";
-  }
-}
+const readKeyFile = require("./readKeyFile");
 
 async function serperSearch(query) {
   const key = process.env.SERPER_KEY || readKeyFile("/home/agentuser/.serper-key");
